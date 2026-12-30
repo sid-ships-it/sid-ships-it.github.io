@@ -92,6 +92,7 @@
 
 <h2>5. What I built</h2>
 <p>The assistant opens from a <b>"No slot when you need it?"</b> button. You write what you need and by when. It splits the job into smaller services that still fit, shows a free time and price for each, and says plainly what can't be done in time.</p>
+<div class="btns"><a class="main" href="https://uc-discovery-engine-mvp.vercel.app/">👉 Try the live app: uc-discovery-engine-mvp.vercel.app</a></div>
 <div class="shots">
   <figure class="tape tilt-l"><div class="phone"><img src="assets/app-home.png" alt="Mock home screen with the 'No slot when you need it?' button"></div><figcaption>where you meet "no slots"</figcaption></figure>
   <figure class="tape tilt-r"><div class="phone cap"><img src="assets/app-plan.png" alt="Plan: bathroom 12 pm, kitchen 1 pm, sofa 1:30 pm; deep clean doesn't fit"></div><figcaption>deep clean doesn't fit by 4 pm, so three smaller cleans do it: ₹1,897 instead of ₹3,499</figcaption></figure>
@@ -129,14 +130,6 @@
   <li>A hard-coded model name was retired, so the first deploy returned errors. The app now asks the provider which models exist.</li>
   <li>In a late check, it sold the same rooms twice: a deep clean plus separate room cleans. Fixed before submission.</li>
 </ul>
-
-<h2>8. What I'd do next</h2>
-<ul class="todo">
-  <li>Test it against real slot data instead of simulated slots.</li>
-  <li>When someone hits "no slots", record it and open the assistant already filled in, so there's no typing and the company learns how often it happens.</li>
-  <li>A small live test: customers who hit no slot, split 50/50, measuring 90-day repeat rate, how often it rescues the booking, and plan cost against what they first asked for.</li>
-</ul>
-<p class="note"><b>Limits:</b> slots and prices are simulated · five short interviews with friends and family · Android reviews only · 30 eval cases · the size estimate rests on four assumptions.</p>
 
 <h2>How I worked with AI</h2>
 <div class="sticky teal" style="max-width:760px;transform:rotate(-.6deg)">An AI coding agent wrote most of the code and drafted options. I set the direction at each step, labelled the ground truth, ran the interviews and user tests, and corrected it when it was wrong. Every decision and correction is in the <a href="https://github.com/sid-ships-it/uc-discovery-engine/blob/main/evidence_log/build_session_log.md">build log</a>.</div>
