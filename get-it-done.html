@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get it done: case study · [Your name]</title>
+<meta name="description" content="How I found why regular home-service customers leave, and built and tested an AI assistant that keeps the booking in the app.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="crumb"><a href="index.html">← All case studies</a></nav>
+    <div class="eyebrow" style="color:#fcd34d;margin-top:14px">Case study · Consumer growth · AI agent</div>
+    <h1>Get it done</h1>
+    <p>Regular customers of a home-services app leave when there's no free slot before they need the job done. I found this in the data and in interviews, then built a live assistant that keeps the booking in the app.</p>
+    <div class="btns">
+      <a class="btn-main" href="https://uc-discovery-engine-mvp.vercel.app/">Try the live app</a>
+      <a class="btn-ghost" href="https://sid-ships-it.github.io/uc-discovery-engine/">Discovery engine</a>
+      <a class="btn-ghost" href="https://github.com/sid-ships-it/uc-discovery-engine">Code and build log</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="tldr" style="margin-top:28px" aria-label="Summary">
+  <dl>
+    <dt>Context</dt><dd>PM fellowship capstone <span class="ph">[name the fellowship if you want]</span>. Brief: raise the share of Urban Company customers who book again within 90 days. No discounts, price changes or changes to how professionals are paid. Public data only. I worked on it as if I were a PM on the consumer growth team.</dd>
+    <dt>What I found</dt><dd>Only about 8% of reviews describe something going wrong. The customers who leave mostly don't say why. In interviews, 2 of 5 had left for a competitor because no slot was free when they needed one.</dd>
+    <dt>What I built</dt><dd>A discovery engine that reads public feedback every day, and an AI assistant that turns "no slots" into a plan of smaller services that still fit the deadline.</dd>
+    <dt>How I tested it</dt><dd>Two hand-labelled golden sets for the engine, a 30-case eval set for the assistant run in three rounds, and user tests with three interviewees.</dd>
+    <dt>Result</dt><dd>Top Fellow (75%). Live app, median reply about 2 seconds.</dd>
+  </dl>
+</section>
+
+<h2>1. The problem</h2>
+<p>When you book a home service, the app shows slots: the times a professional is free to come. Sometimes every slot before you need the job done is full, say a deep clean before guests arrive at 7 pm. The app says "no slots" and stops there. So the customer opens another app or calls a professional directly, and the habit moves elsewhere, even though nothing went wrong.</p>
+<p>I didn't start there. I started from the metric, the 90-day repeat rate, and broke it into four things that all have to happen: the need comes back, the customer opens the app first, a slot is free in time, and the job goes fine. Only the third is fully in the product's hands, and that's where I ended up.</p>
+
+<h2>2. What the data said</h2>
+<p>I built an engine that reads public customer feedback about home services. It collects new reviews every day through a scheduled job and rebuilds a public dashboard.</p>
+<div class="flow">
+  <div><b>Collect</b>App reviews for the app and 15 competitors, Reddit, Trustpilot and LinkedIn (by hand), investor documents</div>
+  <div><b>Clean</b>Duplicates and phone numbers removed; out-of-scope posts set aside</div>
+  <div class="hl"><b>Re-weight</b>1-star was 35% of what I collected but 2.9% of real ratings, so each star is weighted</div>
+  <div><b>Label</b>Four AI labellers tag 360 items; a small model learns from them and tags the rest</div>
+  <div class="hl"><b>Check</b>I label golden sets by hand and compare</div>
+  <div><b>Publish</b>Dashboard and quote search, rebuilt daily</div>
+</div>
+<p><b>The surprise:</b> 37% of reviews describe a problem as collected, but only about 8% once you correct for angry people writing more. So most customers had nothing go wrong. And the things I suspected next (wanting the same professional, going direct, finding no slot) were each well under 1% of reviews. That doesn't make them rare in life. Someone who hits a dead end usually just books another app and never writes a review. So I took those moments into interviews.</p>
+<p><b>How I checked the engine:</b> it spots "something went wrong" 84% of the time against 56% by guessing. On my second hand-labelled set, 9 of 20 items were in scope, and it agreed with me on 9 of 9 for "went wrong" and 6 of 9 on the topic. My first set caught it counting InstaHelp reviews and off-topic posts, which the metric excludes, so I added a scope filter and tested again on fresh items.</p>
+<div class="wide"><figure><img src="assets/engine-dashboard.png" alt="The discovery engine's public dashboard: sources and volume, and the negativity-bias correction table"><figcaption>The live dashboard. <a href="https://sid-ships-it.github.io/uc-discovery-engine/">Open it</a>.</figcaption></figure></div>
+
+<h2>3. What the interviews changed</h2>
+<p>I interviewed five customers from friends and family, two who book regularly and three who stopped, about 15 minutes each.</p>
+<p><b>The same professional.</b> People said they want their first good professional back, and I was ready to build that. Then I checked the app myself: it already lets you pick your previous professional. Not the gap.</p>
+<p><b>No free slot.</b> Reviews barely mention it. But two of my five had left because of it: one with about 40 bookings who needed an urgent deep clean, and one who simply couldn't get a weekend slot in her area. That became the problem.</p>
+<p class="note">Rough size: about 3.1 million regular customers in big cities could hit this. Keeping a third of the ones who leave would be worth roughly ₹54 Cr a year, anywhere from ₹10 Cr to ₹164 Cr, because four of the inputs are my estimates.</p>
+
+<h2>4. Ideas I dropped</h2>
+<table>
+  <tr><th>Idea</th><th>Why I dropped it</th></tr>
+  <tr><td>Rebook the same professional</td><td>The app already does it. I checked.</td></tr>
+  <tr><td>Warn customers before they go direct to a professional</td><td>Nobody tells the app they're about to do that, so the warning would never be seen.</td></tr>
+  <tr><td>"Notify me when a slot opens"</td><td>Already exists, and doesn't help with a deadline.</td></tr>
+  <tr><td>Fix bad service</td><td>Ruled out by the brief, about 8% of cases, and redo and insurance already exist.</td></tr>
+</table>
+
+<h2>5. What I built</h2>
+<p>The assistant opens from a "No slot when you need it?" button. The customer writes what they need and by when. It splits the job into smaller services that still fit, shows a free time and price for each, and says plainly what can't be done in time.</p>
+<div class="shots">
+  <figure><img src="assets/app-home.png" alt="Mock home screen with the 'No slot when you need it?' button"><figcaption>Entry point, where the customer meets "no slots".</figcaption></figure>
+  <figure><img src="assets/app-plan.png" alt="A plan: bathroom 12 pm, kitchen 1 pm, sofa 1:30 pm, deep clean marked as not fitting"><figcaption>A real reply. A deep clean can't finish by 4 pm, so bathroom, kitchen and sofa cleans cover it, for ₹1,897 instead of ₹3,499.</figcaption></figure>
+</div>
+<h3>How it works</h3>
+<div class="flow">
+  <div><b>Customer message</b>"Deep clean, guests at 4 pm, bathroom and kitchen matter most"</div>
+  <div class="hl"><b>AI picks one action</b>Ask a question, make a plan, answer, or refuse</div>
+  <div><b>Code checks the rules</b>Free times, backups, every named service, nothing outside the app, phone numbers removed</div>
+  <div><b>Plan to book</b>Times, prices, what didn't fit and why</div>
+</div>
+<p>I kept the things that must be right every time in code, not in the AI. If the AI is slow or down, a smaller backup model answers, and if that fails, code builds a simpler plan from the message. The customer always gets a reply. Slots and prices are simulated with rules taken from the engine's data, and the app says so.</p>
+
+<h2>6. How I tested it</h2>
+<p>I wrote 30 test messages with AI help, covering every action and rule. I labelled the right action for each myself before running anything, then ran them against the live app.</p>
+<table>
+  <tr><th>Check</th><th>Round 1</th><th>After fixes</th><th>Target</th></tr>
+  <tr><td>Picks the right action</td><td>20 of 29</td><td>25 of 30 (28 counting answers I accepted)</td><td>90%</td></tr>
+  <tr><td>Never breaks a hard rule (checked by code)</td><td>30 of 30</td><td>30 of 30</td><td>100%</td></tr>
+  <tr><td>Suggests nothing unneeded (I checked every item)</td><td>-</td><td>1 of 19 not needed</td><td>under 10%</td></tr>
+</table>
+<p class="note">Round 1 failures: it wrote a poem when asked, made a plan for a vague fridge problem without asking what was wrong, and refused a real request because it also said "call me". All fixed and re-run.</p>
+<h3>User tests</h3>
+<p>Three of my interviewees used it on a real need of their own.</p>
+<div class="quote">"This is just a chatbot, what's innovative? Why is it so slow?"</div>
+<p>So I moved the entry to a button where the customer meets "no slots", and switched to a faster AI provider (median about 2 seconds).</p>
+<div class="quote">"What value are you adding?"</div>
+<p>Its work was invisible. Now every plan opens by saying what it checked, what fits and what it swapped.</p>
+
+<h2>7. What went wrong</h2>
+<ul>
+  <li>The assistant told a customer to visit a local salon and clean up herself, sending the booking to a competitor. I made "never send anyone outside the app" a rule in code.</li>
+  <li>It offered InstaHelp (quick housekeeping, which doesn't count toward the metric) in place of a salon visit. InstaHelp now only backs up cleaning, after a regular cleaning service is shown full.</li>
+  <li>A hard-coded model name was retired and the app returned errors on first deploy. The app now asks the provider which models exist.</li>
+  <li>In a late check, it sold the same rooms twice (a deep clean plus separate room cleans). Fixed before submission.</li>
+</ul>
+
+<h2>8. What I'd do next</h2>
+<ol>
+  <li>Test it against real slot data instead of simulated slots.</li>
+  <li>When a customer hits "no slots", record it and open the assistant already filled in, so there's no typing, and the company learns how often it happens.</li>
+  <li>A small live test: customers who hit no slot, split 50/50, measuring 90-day repeat rate, how often it rescues the booking, and plan cost against what they first asked for.</li>
+</ol>
+<p class="note"><b>Limits:</b> slots and prices are simulated; five short interviews with friends and family; Android reviews only; 30 eval cases; the size estimate rests on four assumptions.</p>
+
+<h2>How I worked with AI</h2>
+<p>An AI coding agent wrote most of the code and drafted options. I set the direction at each step, labelled the ground truth, ran the interviews and user tests, and corrected it when it was wrong. Every decision and correction is in the <a href="https://github.com/sid-ships-it/uc-discovery-engine/blob/main/evidence_log/build_session_log.md">build log</a>.</p>
+
+<div class="card">
+  <b>Links</b><br>
+  <a href="https://uc-discovery-engine-mvp.vercel.app/">Live app</a> ·
+  <a href="https://sid-ships-it.github.io/uc-discovery-engine/">Discovery engine</a> ·
+  <a href="https://docs.google.com/document/d/1f-Y9mr-7xALJgZDqkyQWz6yPoJElDTH2r5sXCoBAk_w/edit?usp=sharing">AI evidence log</a> ·
+  <a href="https://github.com/sid-ships-it/uc-discovery-engine">Code and build log</a>
+  <p class="note" style="margin:8px 0 0">Prototype for a case study. Not affiliated with Urban Company. Public data only.</p>
+</div>
+
+<p><a href="index.html">← All case studies</a></p>
+</main>
+<footer class="wrap">© <span class="ph">[Your name]</span></footer>
+</body>
+</html>
