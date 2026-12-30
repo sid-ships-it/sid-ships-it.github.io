@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What 6,000+ app reviews say about loan repayment · case study · Siddhesh Anekar</title>
+<meta name="description" content="A personal analysis of public app reviews of an Indian short-term lending app: why borrowers leave unhappy at repayment, and what I would change.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></svg>
+
+<main class="wrap">
+<a class="crumb" href="index.html">← back home</a>
+
+<section class="hero" style="padding-top:24px">
+  <div>
+    <span class="label y">Case study</span><span class="label t">Fintech</span><span class="label p">Research · prototype</span>
+    <h1 style="margin-top:8px">What 6,000+ app reviews say about loan <span class="mark">repayment</span></h1>
+    <p>mPokket is an Indian short-term lending app. I read its newest public reviews to find out why borrowers leave unhappy at repayment. I expected collection calls to top the list. The biggest complaint came from people who had already paid.</p>
+    <p class="note" style="margin-top:-8px">Done Dec 2026, about 2 days, AI-assisted.</p>
+    <div class="btns">
+      <a class="main" href="#themes">See what they said ↓</a>
+      <a href="prototype-limit.html">Concept prototype</a>
+    </div>
+  </div>
+  <figure>
+    <svg class="doodle" viewBox="0 0 330 300" role="img" aria-label="Doodle: three hand-drawn bars. Limit cut after repaying 127, payment path 74, calls and agents 28">
+      <g fill="none" stroke="#1f2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="64" width="250" height="34" rx="8" fill="#ff7a59"/>
+        <rect x="14" y="146" width="146" height="34" rx="8" fill="#ffe066"/>
+        <rect x="14" y="228" width="55" height="34" rx="8" fill="#bdeee8"/>
+        <line x1="10" y1="40" x2="10" y2="280"/>
+      </g>
+      <text x="16" y="54" font-family="Caveat" font-size="24" fill="#1f2430">paid, then limit cut</text>
+      <text x="272" y="90" font-family="Caveat" font-size="28" fill="#1f2430">127</text>
+      <text x="16" y="136" font-family="Caveat" font-size="24" fill="#1f2430">couldn't pay, or it didn't show</text>
+      <text x="168" y="172" font-family="Caveat" font-size="28" fill="#1f2430">74</text>
+      <text x="16" y="218" font-family="Caveat" font-size="24" fill="#1f2430">calls and agents</text>
+      <text x="78" y="254" font-family="Caveat" font-size="28" fill="#1f2430">28</text>
+    </svg>
+    <figcaption>main issue in 266 repayment reviews</figcaption>
+  </figure>
+</section>
+
+<div class="tldr" aria-label="Summary">
+  <div class="sticky"><b>the question</b>Why do borrowers leave unhappy at repayment, the moment a lender most needs their trust?</div>
+  <div class="sticky teal"><b>what I found</b>127 of 266 had repaid, then saw their limit cut or got no new loan. Calls and agents: 28.</div>
+  <div class="sticky coral"><b>what I'd do</b>Explain the limit right after repayment, and stop chasing people whose payment is still going through.</div>
+  <div class="sticky lilac"><b>how I checked</b>Keyword filter, one main issue per review. AI-assisted labelling.</div>
+  <div class="sticky"><b>the data</b>6,000 newest Google Play reviews and 492 App Store reviews. Public only.</div>
+</div>
+<!-- TODO (Siddhesh): the labels in repayment_reviews_handlabelled.csv are AI labels ("your label" column is empty).
+     The page says only "AI-assisted". Do not add "hand-checked" or "spot-checked" unless that is true.
+     If you hand-check all 302, change the wording here and in section 2 and in Limits. -->
+
+<h2>1. The question</h2>
+<p>Repayment is the moment a lender most needs a borrower's trust. The borrower has to part with money, and the lender wants them back for the next loan. So when people leave a bad review right at that moment, I wanted to know what went wrong for them.</p>
+<div class="project stat" style="margin-top:26px">
+  <div class="paper" style="text-align:center">
+    <div class="big">18%</div>
+    <p class="hand" style="margin:6px 0 0">of the 6,000 newest Google Play reviews are 1 or 2 stars (1,056 reviews)</p>
+  </div>
+  <div>
+    <p style="margin-top:0">On the surface the app looks loved: <b>4.59 stars</b> from <b>2.94 million ratings</b>, and Google Play lists it at <b>50M+ installs</b>. The newest reviews are less happy. Almost one in five is a 1 or 2 star review.</p>
+    <p>Across all ratings, 7% are 1 star. Among the newest 6,000 reviews, 16% are. The average hides what is going wrong now, so I read the recent reviews.</p>
+  </div>
+</div>
+
+<h2>2. How I read them</h2>
+<div class="pipe">
+  <div><i>📥</i><b>Collect</b>6,000 newest Google Play reviews (21 Oct to 30 Nov 2026) and 492 App Store reviews (Jun to Nov 2026)</div>
+  <div><i>🔎</i><b>Filter</b>Keywords for repayment and collection words, low ratings first</div>
+  <div><i>🏷</i><b>Label</b>One main issue per review, AI-assisted</div>
+  <div><i>🗂</i><b>Group</b>Labels into themes, then count</div>
+</div>
+<p><b>302 reviews</b> matched: 297 rated 1 to 3 stars, plus 5 higher-rated reviews that complained about calls or asked for more time. Reading them showed <b>36</b> were about something else (signing up, getting the money, marketing calls, impostors). That left <b>266 reviews really about repayment</b>.</p>
+
+<h2 id="themes">3. What the reviews said</h2>
+<p>Main issue in each of the 266 repayment reviews:</p>
+<div class="bars">
+  <div class="bar top"><span><b>Repaid, then the limit was cut or no new loan given</b></span><div class="track"><div class="fill" style="width:100%"></div></div><b class="n">127</b></div>
+  <div class="bar"><span><b>The payment path itself</b></span><div class="track"><div class="fill" style="width:58.3%"></div></div><b class="n">74</b></div>
+  <div class="bar sub"><span>Could not pay: app down, login or OTP failing, no pay option</span><div class="track"><div class="fill" style="width:20.5%"></div></div><b class="n">26</b></div>
+  <div class="bar sub"><span>Paid, but it didn't show, or money debited and payment failed</span><div class="track"><div class="fill" style="width:18.1%"></div></div><b class="n">23</b></div>
+  <div class="bar sub"><span>Autopay or mandate problems</span><div class="track"><div class="fill" style="width:13.4%"></div></div><b class="n">17</b></div>
+  <div class="bar sub"><span>Credit report or NOC not updated after repaying</span><div class="track"><div class="fill" style="width:6.3%"></div></div><b class="n">8</b></div>
+  <div class="bar"><span><b>Contact: calls and agents</b></span><div class="track"><div class="fill" style="width:22%"></div></div><b class="n">28</b></div>
+  <div class="bar sub"><span>Agent tone or threats</span><div class="track"><div class="fill" style="width:10.2%"></div></div><b class="n">13</b></div>
+  <div class="bar sub"><span>Too many calls, or calls before the due date</span><div class="track"><div class="fill" style="width:7.9%"></div></div><b class="n">10</b></div>
+  <div class="bar sub"><span>Calls to family or references</span><div class="track"><div class="fill" style="width:3.9%"></div></div><b class="n">5</b></div>
+  <div class="bar"><span><b>Penalty or amount disputes</b></span><div class="track"><div class="fill" style="width:12.6%"></div></div><b class="n">16</b></div>
+  <div class="bar"><span><b>Pricing: interest or charges too high</b></span><div class="track"><div class="fill" style="width:11%"></div></div><b class="n">14</b></div>
+  <div class="bar"><span><b>Hardship: asking for time, a waiver or a plan</b></span><div class="track"><div class="fill" style="width:5.5%"></div></div><b class="n">7</b></div>
+</div>
+<p class="note">13 of the 26 "could not pay" reviews came on 28 and 29 Oct, when reviewers said the app showed a maintenance message on their due date.</p>
+
+<h3>In their words <span class="hand">(paraphrased and shortened, no names)</span></h3>
+<div class="quotes">
+  <div><div class="bubble">Two years of paying every EMI on time, and now they cut my limit. At least explain why.<small>repaid, then limit cut</small></div>
+       <div class="bubble">I cleared every EMI, and for a year there's been no option to take a new loan.<small>repaid, then limit cut</small></div></div>
+  <div><div class="bubble">My EMI is due today and the app says it's under maintenance. How am I supposed to pay?<small>could not pay</small></div>
+       <div class="bubble">The money left my account, but the app says the payment failed.<small>paid, but it didn't show</small></div></div>
+  <div><div class="bubble">The autopay limit is far bigger than my loan, and it runs for years.<small>autopay or mandate</small></div>
+       <div class="bubble">I repaid everything, and my credit score still went down.<small>credit report not updated</small></div></div>
+  <div><div class="bubble">They call before the due date and won't wait one day.<small>too many calls</small></div>
+       <div class="bubble">I told them my salary date had changed. They still called my parents.<small>calls to family</small></div></div>
+  <div><div class="bubble">The EMI went up by itself when it was time to pay.<small>amount dispute</small></div></div>
+  <div><div class="bubble">I lost my job. If you waive the penalty, I can clear the whole amount.<small>hardship</small></div></div>
+</div>
+
+<h2>4. The surprise</h2>
+<div class="project stat">
+  <div class="paper" style="text-align:center">
+    <div class="big">127<span style="font-size:40px;color:var(--soft)"> / 266</span></div>
+    <p class="hand" style="margin:6px 0 0">repaid, then the limit was cut or no new loan given</p>
+  </div>
+  <div>
+    <p style="margin-top:0">I went in thinking about collections, so I expected collection calls to lead. They came to 28. Nearly half the repayment complaints came from people who had paid and wanted to borrow again, and then found a smaller limit or no loan at all. Many say they paid on time. Many ask why.</p>
+    <p>That makes it <span class="mark">a trust and retention problem, not a collections problem</span>. A limit decision is a risk call, and some cuts may be right. What reviewers object to is finding out with no reason and no way back.</p>
+  </div>
+</div>
+
+<h2>5. What I'd do <span class="hand">(my ideas, not tested)</span></h2>
+<div class="ideas">
+  <div class="sticky"><b>1. Explain the limit right after repayment</b>On the "payment received" screen, show the new limit, why it changed, and what restores it.<br><b style="font-family:inherit;font-size:15px;display:inline">Success:</b> more repeat-loan applications after repayment, fewer support contacts about limits, and a smaller share of 1-star reviews about limits. <a href="#spec">See the spec</a></div>
+  <div class="sticky teal"><b>2. Stop chasing payments that are in flight</b>Pause reminders for 48 hours after a payment attempt. Test it on a random half of borrowers.<br><b style="font-family:inherit;font-size:15px;display:inline">Success:</b> fewer wrong contacts. Guardrail: repayment rate.</div>
+  <div class="sticky coral"><b>3. Fix the breaks in the payment path</b>A clear status when money is debited but the payment failed, and a pay option that still works during maintenance.<br><b style="font-family:inherit;font-size:15px;display:inline">Success:</b> more failed-but-debited payments resolved without a support contact.</div>
+  <div class="sticky lilac"><b>4. Later: payday-timed reminders</b>Time reminders to when people are likely to have money. A test for after the first three.<br><b style="font-family:inherit;font-size:15px;display:inline">Success:</b> more loans repaid by the due date. Guardrail: people turning reminders off.</div>
+</div>
+<p><b>Wrong contacts</b> means reminders or calls sent to someone whose payment was already going through. <b>Guardrail</b> means a number that must not get worse: here, pausing reminders should not lower the share of people who repay.</p>
+
+<h3>Which one first</h3>
+<div class="report prio">
+  <table>
+    <tr><th>Idea</th><th>Reach, from the counts</th><th>Effort <span style="font-weight:400">(my estimate)</span></th><th>Main risk</th></tr>
+    <tr><td><b>1. Explain the limit</b></td><td data-label="Reach">127 of 266 reviews</td><td data-label="Effort">Medium: the screen is small, but the risk team has to agree the reasons</td><td data-label="Risk">Saying too much lets people game the limit rules</td></tr>
+    <tr><td><b>2. Pause reminders</b></td><td data-label="Reach">23 paid-but-not-showing reviews, and it touches the 28 about calls</td><td data-label="Effort">Low: a rule in the reminder tools</td><td data-label="Risk">People tap pay without paying to stop reminders</td></tr>
+    <tr><td><b>3. Fix the payment path</b></td><td data-label="Reach">49 (26 couldn't pay, 23 debited or not showing)<br><span class="note">some reviews count under both idea 2 and idea 3</span></td><td data-label="Effort">High: depends on payment systems and banks</td><td data-label="Risk">Slow to ship, so the problem stays while it's built</td></tr>
+    <tr><td><b>4. Payday reminders</b></td><td data-label="Reach">Not visible in reviews</td><td data-label="Effort">Medium: needs a good guess of each person's payday</td><td data-label="Risk">A wrong guess means a reminder after the due date</td></tr>
+  </table>
+</div>
+<p><b>Why idea 1 goes first:</b> it reaches the most people by far, nearly half the repayment reviews. It doesn't change who gets contacted or when, so it shouldn't hurt repayment. And most of the work is agreeing the wording with the risk team. Idea 2 is cheap, so I'd run it alongside.</p>
+<div class="btns"><a class="main" href="prototype-limit.html">👉 See ideas 1 and 2 as a concept prototype</a></div>
+
+<h2 id="spec">6. The spec for idea 1</h2>
+<div class="paper spec">
+  <span class="label y">Concept spec</span><span class="label p">Not the company's real product or rules</span>
+  <h3 style="margin-top:8px">Spec: explain the limit after repayment</h3>
+
+  <h4>Problem</h4>
+  <p>127 of 266 repayment reviews come from borrowers who repaid, then saw their limit cut or got no new loan. They find out with no reason and no way back.</p>
+  <h4>Goal</h4>
+  <p>After repaying, every borrower knows their new limit, why it changed and what they can do about it, without contacting support. The limit decision itself does not change.</p>
+  <h4>User story</h4>
+  <p class="story">As a borrower who has just repaid, I want to see my new limit and the reason for it, so that I'm not surprised next time I need a loan and I know how to get my limit back.</p>
+  <h4>Requirements</h4>
+  <ol>
+    <li>New limit next to the old one, on the "payment received" screen.</li>
+    <li>If it went down or no new loan is available: one plain reason from an approved list.</li>
+    <li>2 to 3 steps that can restore the limit.</li>
+    <li>When the limit is next reviewed, if there's a review cycle.</li>
+    <li>The same message as an in-app notification.</li>
+    <li>Log screen views and taps on "how to restore it".</li>
+  </ol>
+  <h4>Edge cases</h4>
+  <div class="report">
+    <table>
+      <tr><th>Case</th><th>What the screen shows</th></tr>
+      <tr><td>Limit went up</td><td>New limit and a short thank-you. No reason list needed.</td></tr>
+      <tr><td>Limit unchanged</td><td>Current limit only.</td></tr>
+      <tr><td>Limit cut or no new loan</td><td>New limit, one approved reason, restore steps, next review date.</td></tr>
+      <tr><td>Payment still processing</td><td>"Payment in progress" state; limit shown only after it settles (links to idea 2).</td></tr>
+      <tr><td>Account closed or loan fully settled</td><td>Confirmation and a link to download the NOC; no limit message.</td></tr>
+      <tr><td>Limit decision not ready yet</td><td>"Your limit will update within X hours" instead of a stale number.</td></tr>
+      <tr><td>App offline or slow</td><td>Payment confirmation first; limit message loads after, never blocks the receipt.</td></tr>
+    </table>
+  </div>
+  <h4>Success metrics</h4>
+  <div class="report">
+    <table>
+      <tr><th>Metric</th><th>Why</th></tr>
+      <tr><td>Repeat-loan applications within 30 days of repayment</td><td>Main metric: do people come back to borrow</td></tr>
+      <tr><td>Support contacts about limits</td><td>Should fall if the screen answers the question</td></tr>
+      <tr><td>Share of 1-star reviews about limits</td><td>Public signal, slower to move</td></tr>
+      <tr><td>Guardrail: on-time repayment rate</td><td>Must not get worse</td></tr>
+    </table>
+  </div>
+
+  <details class="fullspec">
+    <summary>Read the full spec</summary>
+    <p class="note">Concept spec for idea 1 of my public-review analysis of a lending app. Not the company's real product or rules.</p>
+    <h4>Problem</h4>
+    <p>127 of 266 repayment reviews come from borrowers who repaid, then saw their limit cut or got no new loan. They learn this with no reason and no way back, and many say they paid on time. (Public reviews: Google Play Oct to Nov 2026, App Store Jul to Nov 2026. All 127 are rated 1 to 3 stars. Reviews over-represent angry users.)</p>
+    <h4>Goal</h4>
+    <p>After repaying, every borrower knows their new limit, why it changed, and what they can do about it, without contacting support. The limit decision itself does not change.</p>
+    <h4>User story</h4>
+    <p>As a borrower who has just repaid, I want to see my new limit and the reason for it, so that I'm not surprised next time I need a loan and I know how to get my limit back.</p>
+    <h4>Requirements</h4>
+    <ol>
+      <li>Show the new limit on the "payment received" screen, next to the old limit.</li>
+      <li>If the limit went down or a new loan isn't available, show one plain reason from an approved list (for example "based on your repayment history and recent usage").</li>
+      <li>Show 2 to 3 steps that can restore the limit, each something the lender wants anyway (for example "keep paying on or before the due date").</li>
+      <li>Show when the limit will next be reviewed, if the risk team has a review cycle.</li>
+      <li>Send the same message as an in-app notification, so people who close the screen still see it.</li>
+      <li>Log screen views and taps on "how to restore it" for the success metrics.</li>
+    </ol>
+    <h4>Edge cases</h4>
+    <p>See the table above.</p>
+    <h4>Out of scope</h4>
+    <ul>
+      <li>Changing how limits are decided. That stays with the risk team.</li>
+      <li>Showing the model's actual rules or scores (gaming risk).</li>
+      <li>Appeals or manual limit reviews (a possible later step).</li>
+    </ul>
+    <h4>Success metrics</h4>
+    <p>See the table above.</p>
+    <h4>Dependencies and risks</h4>
+    <ul>
+      <li>Risk team: approves the reason list and restore steps, and confirms a review cycle exists.</li>
+      <li>Compliance: signs off the wording before launch.</li>
+      <li>Risk: reasons that are too specific let people game the limit, so reasons stay general.</li>
+    </ul>
+    <h4>Open questions</h4>
+    <ul>
+      <li>Does a limit review cycle exist, and can the app show its date?</li>
+      <li>How many approved reasons can the risk team commit to?</li>
+      <li>Roll out to everyone, or test on a random half first?</li>
+    </ul>
+  </details>
+  <div class="btns" style="margin-top:18px"><a href="prototype-limit.html">See it in the concept prototype</a></div>
+</div>
+
+<h2>7. Risks, and who I'd need</h2>
+<ul class="oops risks">
+  <li><b>Limit cuts are the risk team's decision.</b> Idea 1 changes how a decision is explained, not the decision. The risk team would need to agree every reason the app shows.</li>
+  <li><b>Plain reasons, not the model's rules.</b> If the app says exactly what moves a limit, people can game it. So the reasons stay general ("based on repayment history and recent usage"), and the restore steps are things a lender wants anyway, like paying on time.</li>
+  <li><b>Sign-off first.</b> Risk and compliance would need to approve the wording, and the reminder pause test, before anything goes live.</li>
+</ul>
+
+<h2>8. Ideas I'd rule out, and why</h2>
+<!-- Reasoned from the counts, not a record of ideas actually tried and dropped. -->
+<div class="dropped">
+  <div class="sticky"><b>More reminder calls</b>Contact was 28 of 266, and "too many calls" is one of the complaints.</div>
+  <div class="sticky teal"><b>Lower the interest</b>14 reviews. Pricing is a business and regulatory call that reviews can't settle.</div>
+  <div class="sticky lilac"><b>Start with a hardship plan</b>Only 7 reviews. Real data might say otherwise, but reviews don't point here first.</div>
+  <div class="sticky coral"><b>A bot to handle collection calls</b>Reviews can't tell me how it would land. That needs call data.</div>
+</div>
+
+<h2>9. Limits</h2>
+<ul class="oops">
+  <li>Reviews over-represent angry users. These counts show what upsets reviewers, not how common each problem is among all borrowers.</li>
+  <li>One review gets one main issue. A review about a limit cut and a rude call counts once.</li>
+  <li>The 28 to 29 Oct spike in "could not pay" was a one-off outage, so that theme looks bigger than it usually is.</li>
+  <li>The Google Play reviews cover about six weeks. The App Store reviews go back to June.</li>
+  <li>Labelling was AI-assisted.</li>
+  <li>With real data I'd compare limit-cut rates against on-time repayment, by borrower cohort.</li>
+</ul>
+<footer>
+  <div class="btns">
+    <a class="main" href="prototype-limit.html">Concept prototype</a>
+    <a href="get-it-done.html">Other case study: Get it done</a>
+    <a href="index.html">← back home</a>
+  </div>
+  <p class="note">Personal analysis of public app reviews. Not affiliated with mPokket. No reviewer names or IDs.<br>© Siddhesh Anekar · <a href="mailto:siddheshanekar@gmail.com">siddheshanekar@gmail.com</a></p>
+</footer>
+</main>
+</body>
+</html>

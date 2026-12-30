@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept prototype: after repayment · Siddhesh Anekar</title>
+<meta name="description" content="A clickable concept prototype: what a lending app could show right after repayment, and while a payment is still going through.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a class="crumb" href="repayment-reviews.html">← back to the case study</a>
+
+<section style="padding-top:24px">
+  <span class="label y">Concept prototype</span><span class="label t">Not mPokket's app</span><span class="label p">Not user-tested</span>
+  <h1 style="margin-top:8px">Right after you <span class="mark">repay</span></h1>
+  <p style="max-width:720px">Two screens for ideas 1 and 2 from the <a href="repayment-reviews.html">repayment reviews case study</a>. Switch between them below. All names, amounts and dates are made-up examples, and the wording about limits is generic. It doesn't describe any real lender's rules.</p>
+</section>
+
+<div class="proto">
+  <div>
+    <div class="switch" role="group" aria-label="Choose a screen">
+      <button type="button" data-show="paid" aria-pressed="true">✓ Payment received</button>
+      <button type="button" data-show="pending" aria-pressed="false">⏳ Payment in progress</button>
+    </div>
+
+    <div class="device" aria-live="polite">
+      <div class="bar-top"><span>9:41</span><span>example app</span></div>
+      <p class="appname">Example Loans</p>
+
+      <div class="state" id="paid">
+        <div class="card ok">
+          <h4>✓ Payment received</h4>
+          <p>₹2,150 paid on 12 Dec. This loan is now closed.</p>
+        </div>
+        <div class="card">
+          <p>Your limit is now</p>
+          <div class="limit">₹4,000 <s>₹6,000</s></div>
+          <p><b>Why it changed:</b> based on your repayment history and recent usage.</p>
+          <p style="margin-top:6px"><b>Next review:</b> 12 Jan</p>
+        </div>
+        <details>
+          <summary>How to restore it</summary>
+          <ol>
+            <li>Keep paying on or before the due date.</li>
+            <li>Keep using your account as usual.</li>
+          </ol>
+          <p class="note" style="margin:8px 0 0">Example steps. A real version would show the lender's actual rules.</p>
+        </details>
+        <p class="note" style="margin:0 0 12px">🔔 We've also sent this to your notifications.</p>
+        <div class="btnrow"><span class="fake main">Borrow ₹4,000</span><span class="fake">Ask a question</span></div>
+      </div>
+
+      <div class="state" id="pending" hidden>
+        <div class="card wait">
+          <h4>⏳ Payment in progress</h4>
+          <p>We've got your payment of ₹2,150 and are confirming it with your bank. This can take up to 48 hours.</p>
+        </div>
+        <div class="card">
+          <h4>🔕 Reminders paused for 48 hours</h4>
+          <p>You won't get calls or messages about this due date while we confirm it.</p>
+        </div>
+        <div class="card">
+          <h4>Money left your account?</h4>
+          <p>You don't need to pay again. If the payment fails, we'll show it here with a way to retry.</p>
+        </div>
+        <p class="note" style="margin:0 0 12px">Your limit will show here once the payment settles.</p>
+        <div class="btnrow"><span class="fake main">Check status</span><span class="fake">Ask a question</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-top:0">What each screen answers</h3>
+    <div class="sticky" style="transform:rotate(-1deg)"><b style="display:block;font-family:Caveat;font-size:25px">Payment received</b>The biggest theme in the reviews: 127 of 266 had repaid, then saw their limit cut or got no new loan. Many asked why. This screen shows the new limit next to the old one, one plain reason, what restores it and when it is next reviewed, at the moment they repay. <a href="repayment-reviews.html#spec">Read the spec</a>.</div>
+    <div class="sticky teal" style="margin-top:18px"><b style="display:block;font-family:Caveat;font-size:25px">Payment in progress</b>23 reviews said they had paid but it didn't show, or money was debited and the payment failed. This screen says the payment is being confirmed, pauses reminders for 48 hours and says not to pay again.</div>
+    <h3>How I'd test it</h3>
+    <p style="margin-top:0">Pause reminders for 48 hours after a payment attempt for a random half of borrowers. Main metric: wrong contacts (reminders or calls to people whose payment was already going through). Guardrail: repayment rate.</p>
+    <p class="note">I haven't tested these screens with anyone. The first step would be showing them to borrowers who have just repaid and asking what they understand from each line.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="btns">
+    <a class="main" href="repayment-reviews.html">← Back to the case study</a>
+    <a href="index.html">Home</a>
+  </div>
+  <p class="note">Concept prototype, not mPokket's app, not user-tested. Made-up example values. No logos, colours or screenshots from any real app.<br>© Siddhesh Anekar · <a href="mailto:siddheshanekar@gmail.com">siddheshanekar@gmail.com</a></p>
+</footer>
+</main>
+<script>
+function show(id) {
+  document.querySelectorAll('.switch button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.show === id ? 'true' : 'false'); });
+  document.querySelectorAll('.state').forEach(function (s) { s.hidden = s.id !== id; });
+}
+document.querySelectorAll('.switch button').forEach(function (b) {
+  b.addEventListener('click', function () { show(b.dataset.show); });
+});
+if (location.hash === '#pending') show('pending');
+</script>
+</body>
+</html>
